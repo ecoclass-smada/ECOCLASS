@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoClas XII-H</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">🌱 EcoClas</div>
+        <span class="kelas">XII-H</span>
+    </header>
+
+    <nav class="navigasi">
+        <button class="menu aktif" onclick="bukaHalaman('beranda', this)">🏠 Beranda</button>
+        <button class="menu" onclick="bukaHalaman('pengecekan', this)">🔍 Pengecekan</button>
+        <button class="menu" onclick="bukaHalaman('riwayat', this)">📊 Riwayat</button>
+        <button class="menu" onclick="bukaHalaman('informasi', this)">ℹ️ Informasi</button>
+    </nav>
+
+    <main class="konten">
+        <section id="beranda" class="halaman aktif">
+            <div class="hero">
+                <div class="ikon-besar">🌿</div>
+                <p class="label">GERAKAN HEMAT ENERGI</p>
+                <h1>EcoClas XII-H</h1>
+                <p>Yuk, hemat listrik dan jaga lingkungan mulai dari kelas kita!</p>
+                <button class="tombol utama" onclick="bukaHalaman('pengecekan')">
+                    🔍 Mulai Pengecekan
+                </button>
+            </div>
+
+            <div class="kartu">
+                <h2>💡 Kenapa harus hemat listrik?</h2>
+                <p>Mematikan lampu dan kipas saat kelas tidak digunakan membantu mengurangi pemborosan energi serta menjaga lingkungan.</p>
+            </div>
+        </section>
+
+        <section id="pengecekan" class="halaman">
+            <div class="kartu">
+                <h1>🔍 Pengecekan Kelas</h1>
+                <p>Pastikan peralatan listrik sudah dimatikan sebelum meninggalkan kelas.</p>
+
+                <form id="formEcoClas">
+                    <label for="nama">Nama siswa</label>
+                    <input type="text" id="nama" placeholder="Masukkan nama kamu" required>
+
+                    <h3>Checklist peralatan</h3>
+
+                    <label class="check-item">
+                        <input type="checkbox" id="lampu">
+                        <span>💡 Lampu sudah dimatikan</span>
+                    </label>
+
+                    <label class="check-item">
+                        <input type="checkbox" id="kipas">
+                        <span>🌀 Kipas sudah dimatikan</span>
+                    </label>
+
+                    <label class="check-item">
+                        <input type="checkbox" id="lainnya">
+                        <span>🔌 Peralatan listrik lainnya sudah dimatikan</span>
+                    </label>
+
+                    <label for="foto">📷 Bukti foto (maksimal 5 foto)</label>
+                    <input type="file" id="foto" accept="image/*" multiple>
+                    <p class="catatan">Foto digunakan sebagai bukti pengecekan. Maksimal 5 foto setiap laporan.</p>
+                    <div id="previewFoto" class="preview-foto"></div>
+
+                    <button type="submit" class="tombol utama" id="tombolKirim">
+                        ✅ Selesai Pengecekan
+                    </button>
+                    <p id="pesan" role="status"></p>
+                </form>
+            </div>
+        </section>
+
+        <section id="riwayat" class="halaman">
+            <div class="kartu">
+                <h1>📊 Riwayat Pengecekan</h1>
+                <p>Laporan pengecekan yang sudah dikirim.</p>
+                <button class="tombol sekunder" onclick="tampilkanRiwayat()">Tampilkan Riwayat Lokal</button>
+                <button class="tombol sekunder" onclick="tampilkanRiwayatOnline()">Muat dari Google Sheets</button>
+                <div id="daftarRiwayat">
+                    <p>Belum ada laporan pengecekan.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="informasi" class="halaman">
+            <div class="kartu">
+                <h1>ℹ️ Tentang EcoClas</h1>
+                <p><strong>EcoClas</strong> adalah aplikasi berbasis web untuk membantu siswa kelas XII-H SMAN 2 Probolinggo membiasakan diri menghemat listrik.</p>
+                <h3>Tujuan EcoClas</h3>
+                <ul>
+                    <li>Mengingatkan siswa untuk mematikan lampu dan kipas.</li>
+                    <li>Membantu mencatat kegiatan pengecekan kelas.</li>
+                    <li>Meningkatkan kepedulian terhadap lingkungan.</li>
+                </ul>
+                <p><strong>Ingat:</strong> sebelum meninggalkan kelas, cek kembali peralatan listrik!</p>
+                <p class="slogan">🌱 Hemat Energi, Selamatkan Bumi 🌎</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>EcoClas XII-H · Gerakan Hemat Energi 🌱</footer>
+    <script src="script.js"></script>
+</body>
+</html>
