@@ -6,8 +6,72 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EcoClas XII-H</title>
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .identitas-logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            padding: 20px;
+            background: #f0f8f0;
+        }
+
+        .identitas-logo img {
+            width: 85px;
+            height: 85px;
+            object-fit: contain;
+        }
+
+        .judul-identitas {
+            text-align: center;
+            color: #245b36;
+        }
+
+        .judul-identitas h2 {
+            margin: 5px 0;
+        }
+
+        .judul-identitas p {
+            margin: 4px 0;
+        }
+
+        @media (max-width: 500px) {
+            .identitas-logo {
+                gap: 12px;
+            }
+
+            .identitas-logo img {
+                width: 65px;
+                height: 65px;
+            }
+
+            .judul-identitas {
+                width: 100%;
+                order: -1;
+            }
+        }
+    </style>
 </head>
+
 <body>
+
+    <!-- IDENTITAS DAN LOGO -->
+    <div class="identitas-logo">
+        <img src="logo-sekolah.png.png" alt="Logo SMAN 2 Probolinggo">
+
+        <img src="logo-kelas.png.jpeg" alt="Logo Kelas SITAEVA">
+
+        <img src="logo-kelompok.png.png" alt="Logo Kelompok EcoClas">
+
+        <div class="judul-identitas">
+            <h2>EcoClas XII-H</h2>
+            <p>SMAN 2 Probolinggo</p>
+            <p>Gerakan Hemat Energi</p>
+        </div>
+    </div>
+
     <header class="header">
         <div class="logo">🌱 EcoClas</div>
         <span class="kelas">XII-H</span>
@@ -21,12 +85,15 @@
     </nav>
 
     <main class="konten">
+
+        <!-- BERANDA -->
         <section id="beranda" class="halaman aktif">
             <div class="hero">
                 <div class="ikon-besar">🌿</div>
                 <p class="label">GERAKAN HEMAT ENERGI</p>
                 <h1>EcoClas XII-H</h1>
                 <p>Yuk, hemat listrik dan jaga lingkungan mulai dari kelas kita!</p>
+
                 <button class="tombol utama" onclick="bukaHalaman('pengecekan')">
                     🔍 Mulai Pengecekan
                 </button>
@@ -38,12 +105,14 @@
             </div>
         </section>
 
+        <!-- PENGECEKAN -->
         <section id="pengecekan" class="halaman">
             <div class="kartu">
                 <h1>🔍 Pengecekan Kelas</h1>
                 <p>Pastikan peralatan listrik sudah dimatikan sebelum meninggalkan kelas.</p>
 
                 <form id="formEcoClas">
+
                     <label for="nama">Nama siswa</label>
                     <input type="text" id="nama" placeholder="Masukkan nama kamu" required>
 
@@ -66,46 +135,72 @@
 
                     <label for="foto">📷 Bukti foto (maksimal 5 foto)</label>
                     <input type="file" id="foto" accept="image/*" multiple>
-                    <p class="catatan">Foto digunakan sebagai bukti pengecekan. Maksimal 5 foto setiap laporan.</p>
+
+                    <p class="catatan">
+                        Foto digunakan sebagai bukti pengecekan. Maksimal 5 foto setiap laporan.
+                    </p>
+
                     <div id="previewFoto" class="preview-foto"></div>
 
                     <button type="submit" class="tombol utama" id="tombolKirim">
                         ✅ Selesai Pengecekan
                     </button>
+
                     <p id="pesan" role="status"></p>
                 </form>
             </div>
         </section>
 
+        <!-- RIWAYAT -->
         <section id="riwayat" class="halaman">
             <div class="kartu">
                 <h1>📊 Riwayat Pengecekan</h1>
                 <p>Laporan pengecekan yang sudah dikirim.</p>
-                <button class="tombol sekunder" onclick="tampilkanRiwayat()">Tampilkan Riwayat Lokal</button>
-                <button class="tombol sekunder" onclick="tampilkanRiwayatOnline()">Muat dari Google Sheets</button>
+
+                <button class="tombol sekunder" onclick="tampilkanRiwayat()">
+                    Tampilkan Riwayat Lokal
+                </button>
+
+                <button class="tombol sekunder" onclick="tampilkanRiwayatOnline()">
+                    Muat dari Google Sheets
+                </button>
+
                 <div id="daftarRiwayat">
                     <p>Belum ada laporan pengecekan.</p>
                 </div>
             </div>
         </section>
 
+        <!-- INFORMASI -->
         <section id="informasi" class="halaman">
             <div class="kartu">
                 <h1>ℹ️ Tentang EcoClas</h1>
-                <p><strong>EcoClas</strong> adalah aplikasi berbasis web untuk membantu siswa kelas XII-H SMAN 2 Probolinggo membiasakan diri menghemat listrik.</p>
+
+                <p>
+                    <strong>EcoClas</strong> adalah aplikasi berbasis web untuk membantu siswa kelas XII-H SMAN 2 Probolinggo membiasakan diri menghemat listrik.
+                </p>
+
                 <h3>Tujuan EcoClas</h3>
+
                 <ul>
                     <li>Mengingatkan siswa untuk mematikan lampu dan kipas.</li>
                     <li>Membantu mencatat kegiatan pengecekan kelas.</li>
                     <li>Meningkatkan kepedulian terhadap lingkungan.</li>
                 </ul>
+
                 <p><strong>Ingat:</strong> sebelum meninggalkan kelas, cek kembali peralatan listrik!</p>
+
                 <p class="slogan">🌱 Hemat Energi, Selamatkan Bumi 🌎</p>
             </div>
         </section>
+
     </main>
 
-    <footer>EcoClas XII-H · Gerakan Hemat Energi 🌱</footer>
+    <footer>
+        EcoClas XII-H · Gerakan Hemat Energi 🌱
+    </footer>
+
     <script src="script.js"></script>
+
 </body>
 </html>
