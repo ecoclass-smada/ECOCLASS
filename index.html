@@ -8,48 +8,48 @@
     <link rel="stylesheet" href="style.css">
 
     <style>
-        .identitas-logo {
+        /* BAGIAN LOGO */
+        .baris-logo {
+            width: 100%;
+            box-sizing: border-box;
             display: flex;
-            justify-content: center;
+            justify-content: space-between;
             align-items: center;
-            gap: 25px;
-            flex-wrap: wrap;
-            padding: 20px;
+            padding: 12px 5%;
             background: #f0f8f0;
         }
 
-        .identitas-logo img {
-            width: 85px;
-            height: 85px;
+        .logo-kelompok {
+            width: 80px;
+            height: 80px;
             object-fit: contain;
         }
 
-        .judul-identitas {
-            text-align: center;
-            color: #245b36;
+        .logo-sebelah-kanan {
+            display: flex;
+            align-items: center;
+            gap: 18px;
         }
 
-        .judul-identitas h2 {
-            margin: 5px 0;
-        }
-
-        .judul-identitas p {
-            margin: 4px 0;
+        .logo-sebelah-kanan img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
         }
 
         @media (max-width: 500px) {
-            .identitas-logo {
-                gap: 12px;
+            .baris-logo {
+                padding: 10px 12px;
             }
 
-            .identitas-logo img {
-                width: 65px;
-                height: 65px;
+            .logo-kelompok,
+            .logo-sebelah-kanan img {
+                width: 58px;
+                height: 58px;
             }
 
-            .judul-identitas {
-                width: 100%;
-                order: -1;
+            .logo-sebelah-kanan {
+                gap: 8px;
             }
         }
     </style>
@@ -57,64 +57,111 @@
 
 <body>
 
-    <!-- IDENTITAS DAN LOGO -->
-    <div class="identitas-logo">
-        <img src="logo-sekolah.png.png" alt="Logo SMAN 2 Probolinggo">
+    <!-- TIGA LOGO -->
+    <div class="baris-logo">
 
-        <img src="logo-kelas.png.jpeg" alt="Logo Kelas SITAEVA">
+        <img
+            src="logo-kelompok.png.png"
+            alt="Logo Kelompok EcoClas"
+            class="logo-kelompok"
+        >
 
-        <img src="logo-kelompok.png.png" alt="Logo Kelompok EcoClas">
+        <div class="logo-sebelah-kanan">
 
-        <div class="judul-identitas">
-            <h2>EcoClas XII-H</h2>
-            <p>SMAN 2 Probolinggo</p>
-            <p>Gerakan Hemat Energi</p>
+            <img
+                src="logo-sekolah.png.png"
+                alt="Logo SMAN 2 Probolinggo"
+            >
+
+            <img
+                src="logo-kelas.png.jpeg"
+                alt="Logo Kelas SITAEVA"
+            >
+
         </div>
     </div>
 
+    <!-- HEADER -->
     <header class="header">
         <div class="logo">🌱 EcoClas</div>
         <span class="kelas">XII-H</span>
     </header>
 
+    <!-- NAVIGASI -->
     <nav class="navigasi">
-        <button class="menu aktif" onclick="bukaHalaman('beranda', this)">🏠 Beranda</button>
-        <button class="menu" onclick="bukaHalaman('pengecekan', this)">🔍 Pengecekan</button>
-        <button class="menu" onclick="bukaHalaman('riwayat', this)">📊 Riwayat</button>
-        <button class="menu" onclick="bukaHalaman('informasi', this)">ℹ️ Informasi</button>
+        <button class="menu aktif" onclick="bukaHalaman('beranda', this)">
+            🏠 Beranda
+        </button>
+
+        <button class="menu" onclick="bukaHalaman('pengecekan', this)">
+            🔍 Pengecekan
+        </button>
+
+        <button class="menu" onclick="bukaHalaman('riwayat', this)">
+            📊 Riwayat
+        </button>
+
+        <button class="menu" onclick="bukaHalaman('informasi', this)">
+            ℹ️ Informasi
+        </button>
     </nav>
 
     <main class="konten">
 
         <!-- BERANDA -->
         <section id="beranda" class="halaman aktif">
+
             <div class="hero">
                 <div class="ikon-besar">🌿</div>
-                <p class="label">GERAKAN HEMAT ENERGI</p>
-                <h1>EcoClas XII-H</h1>
-                <p>Yuk, hemat listrik dan jaga lingkungan mulai dari kelas kita!</p>
 
-                <button class="tombol utama" onclick="bukaHalaman('pengecekan')">
+                <p class="label">GERAKAN HEMAT ENERGI</p>
+
+                <h1>EcoClas XII-H</h1>
+
+                <p>
+                    Yuk, hemat listrik dan jaga lingkungan mulai dari kelas kita!
+                </p>
+
+                <button
+                    class="tombol utama"
+                    onclick="bukaHalaman('pengecekan')"
+                >
                     🔍 Mulai Pengecekan
                 </button>
             </div>
 
             <div class="kartu">
                 <h2>💡 Kenapa harus hemat listrik?</h2>
-                <p>Mematikan lampu dan kipas saat kelas tidak digunakan membantu mengurangi pemborosan energi serta menjaga lingkungan.</p>
+
+                <p>
+                    Mematikan lampu dan kipas saat kelas tidak digunakan
+                    membantu mengurangi pemborosan energi serta menjaga lingkungan.
+                </p>
             </div>
+
         </section>
 
         <!-- PENGECEKAN -->
         <section id="pengecekan" class="halaman">
+
             <div class="kartu">
                 <h1>🔍 Pengecekan Kelas</h1>
-                <p>Pastikan peralatan listrik sudah dimatikan sebelum meninggalkan kelas.</p>
+
+                <p>
+                    Pastikan peralatan listrik sudah dimatikan sebelum
+                    meninggalkan kelas.
+                </p>
 
                 <form id="formEcoClas">
 
                     <label for="nama">Nama siswa</label>
-                    <input type="text" id="nama" placeholder="Masukkan nama kamu" required>
+
+                    <input
+                        type="text"
+                        id="nama"
+                        placeholder="Masukkan nama kamu"
+                        required
+                    >
 
                     <h3>Checklist peralatan</h3>
 
@@ -133,35 +180,58 @@
                         <span>🔌 Peralatan listrik lainnya sudah dimatikan</span>
                     </label>
 
-                    <label for="foto">📷 Bukti foto (maksimal 5 foto)</label>
-                    <input type="file" id="foto" accept="image/*" multiple>
+                    <label for="foto">
+                        📷 Bukti foto (maksimal 5 foto)
+                    </label>
+
+                    <input
+                        type="file"
+                        id="foto"
+                        accept="image/*"
+                        multiple
+                    >
 
                     <p class="catatan">
-                        Foto digunakan sebagai bukti pengecekan. Maksimal 5 foto setiap laporan.
+                        Foto digunakan sebagai bukti pengecekan.
+                        Maksimal 5 foto setiap laporan.
                     </p>
 
                     <div id="previewFoto" class="preview-foto"></div>
 
-                    <button type="submit" class="tombol utama" id="tombolKirim">
+                    <button
+                        type="submit"
+                        class="tombol utama"
+                        id="tombolKirim"
+                    >
                         ✅ Selesai Pengecekan
                     </button>
 
                     <p id="pesan" role="status"></p>
+
                 </form>
             </div>
+
         </section>
 
         <!-- RIWAYAT -->
         <section id="riwayat" class="halaman">
+
             <div class="kartu">
                 <h1>📊 Riwayat Pengecekan</h1>
+
                 <p>Laporan pengecekan yang sudah dikirim.</p>
 
-                <button class="tombol sekunder" onclick="tampilkanRiwayat()">
+                <button
+                    class="tombol sekunder"
+                    onclick="tampilkanRiwayat()"
+                >
                     Tampilkan Riwayat Lokal
                 </button>
 
-                <button class="tombol sekunder" onclick="tampilkanRiwayatOnline()">
+                <button
+                    class="tombol sekunder"
+                    onclick="tampilkanRiwayatOnline()"
+                >
                     Muat dari Google Sheets
                 </button>
 
@@ -169,15 +239,19 @@
                     <p>Belum ada laporan pengecekan.</p>
                 </div>
             </div>
+
         </section>
 
         <!-- INFORMASI -->
         <section id="informasi" class="halaman">
+
             <div class="kartu">
                 <h1>ℹ️ Tentang EcoClas</h1>
 
                 <p>
-                    <strong>EcoClas</strong> adalah aplikasi berbasis web untuk membantu siswa kelas XII-H SMAN 2 Probolinggo membiasakan diri menghemat listrik.
+                    <strong>EcoClas</strong> adalah aplikasi berbasis web
+                    untuk membantu siswa kelas XII-H SMAN 2 Probolinggo
+                    membiasakan diri menghemat listrik.
                 </p>
 
                 <h3>Tujuan EcoClas</h3>
@@ -188,10 +262,16 @@
                     <li>Meningkatkan kepedulian terhadap lingkungan.</li>
                 </ul>
 
-                <p><strong>Ingat:</strong> sebelum meninggalkan kelas, cek kembali peralatan listrik!</p>
+                <p>
+                    <strong>Ingat:</strong>
+                    sebelum meninggalkan kelas, cek kembali peralatan listrik!
+                </p>
 
-                <p class="slogan">🌱 Hemat Energi, Selamatkan Bumi 🌎</p>
+                <p class="slogan">
+                    🌱 Hemat Energi, Selamatkan Bumi 🌎
+                </p>
             </div>
+
         </section>
 
     </main>
